@@ -1,4 +1,5 @@
 /sysoverlay/
+/out/
 /gone-desktop/gone-desktop
 *.test
 .DS_Store

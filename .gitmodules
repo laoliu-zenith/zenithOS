@@ -13,3 +13,8 @@
 [submodule "gone-desktop"]
 	path = gone-desktop
 	url = git@github.com:laoliu-zenith/gone-desktop.git
+[submodule "buildroot"]
+	path = buildroot
+	url = https://github.com/buildroot/buildroot.git
+	shallow = true
+	branch = 2026.08.1

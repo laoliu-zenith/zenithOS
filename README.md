@@ -31,11 +31,15 @@ The kernel tree is **not** stored in this repository. It lives separately:
 - **Local working copy:** `/home/laoliu/linux` (branch `master`, HEAD `6fba33122`, shallow/grafted)
 - **Upstream:** `git@github.com:torvalds/linux.git` — https://github.com/torvalds/linux
 
-Buildroot tree used to assemble the rootfs:
+Buildroot is a **git submodule** pinned to tag `2026.08.1`:
 
-- **Local:** `/home/laoliu/buildroot-2026.08.1`
+- **Submodule path:** `buildroot/` — https://github.com/buildroot/buildroot.git
+- **Local customized tree:** `/home/laoliu/buildroot-2026.08.1` (pass it with `BUILDROOT=` to override)
 
-The Buildroot configuration overlays the root filesystem at `/home/laoliu/sysoverlay`; the build step below fills that directory with the Go binaries and the sparkd unit.
+The pinned submodule means a recursive clone always builds against the same
+Buildroot commit. The Buildroot configuration overlays the root filesystem at
+`/home/laoliu/sysoverlay`; the build step below fills that directory with the
+Go binaries and the sparkd unit.
 
 ## Building
 
@@ -56,7 +60,18 @@ make all PREFIX=/home/laoliu/sysoverlay BUILDROOT=/home/laoliu/buildroot-2026.08
 make test
 ```
 
-`GOARCH` defaults to `arm64`; override with `GOARCH=amd64` for x86_64.
+Buildroot-specific entries:
+
+```sh
+make buildroot-init            # fetch the pinned Buildroot submodule
+make buildroot-defconfig       # apply configs/zenithos_defconfig
+make buildroot-menuconfig      # interactive configuration
+make buildroot-savedefconfig   # save current config as zenithos_defconfig
+make buildroot                 # build the rootfs
+```
+
+Override the defconfig name with `DEFCONFIG=name_defconfig`. `GOARCH` defaults
+to `arm64`; override with `GOARCH=amd64` for x86_64.
 
 ## Output layout
 
