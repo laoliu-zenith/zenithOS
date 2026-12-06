@@ -1,0 +1,15 @@
+[submodule "sparkd"]
+	path = sparkd
+	url = git@github.com:laoliu-zenith/sparkd.git
+[submodule "gosh"]
+	path = gosh
+	url = git@github.com:laoliu-zenith/gosh.git
+[submodule "toge"]
+	path = toge
+	url = git@github.com:laoliu-zenith/toge.git
+[submodule "archive"]
+	path = archive
+	url = git@github.com:laoliu-zenith/archive.git
+[submodule "gone-desktop"]
+	path = gone-desktop
+	url = git@github.com:laoliu-zenith/gone-desktop.git

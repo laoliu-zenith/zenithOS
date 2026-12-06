@@ -1,0 +1,10 @@
+go 1.27.1
+
+use (
+	./archive
+	./gone-desktop
+	./gone-desktop/lumen
+	./gosh
+	./sparkd
+	./toge
+)
